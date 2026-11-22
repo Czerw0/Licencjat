@@ -52,14 +52,12 @@ PHASES = {
 PHASE_ORDER = ["bazowa", "przedwyborcza", "szczytowa", "przejsciowa", "powyborcza"]
 PHASE_LABELS = {"bazowa": "Bazowa", "przedwyborcza": "Przedwyborcza", "szczytowa": "Szczytowa",
                 "przejsciowa": "Przejściowa", "powyborcza": "Powyborcza"}
-PHASE_COLORS = {"bazowa": "#d9d9d9", "przedwyborcza": "#9ecae1", "szczytowa": "#2171b5",
-                "przejsciowa": "#fdae6b", "powyborcza": "#74c476"}
-SUBREDDIT_STYLES = {"democrats": ("black", "-"), "Liberal": ("0.45", "--"), "Republican": ("black", ":"),
-                    "Conservative": ("0.45", "-."), "running": ("black", "-"), "languagelearning": ("0.45", "--")}
+PHASE_COLORS = {"bazowa": "#e3e3e3", "przedwyborcza": "#bdbdbd", "szczytowa": "#e9c46a",
+                "przejsciowa": "#8f8f8f", "powyborcza": "#5e5e5e"}
 CAMP_COLORS = {"dem": "#2166ac", "rep": "#b2182b", "reference": "#6b6b6b"}
 CAMP_LABELS = {"dem": "Demokraci", "rep": "Republikanie", "reference": "Odniesienia"}
-EDA_SUBREDDIT_STYLES = {"democrats": ("#2166ac", "-"), "Liberal": ("#2166ac", "--"), "Republican": ("#b2182b", "-"),
-                        "Conservative": ("#b2182b", "--"), "running": ("#6b6b6b", "-"), "languagelearning": ("#6b6b6b", "--")}
+SUBREDDIT_STYLES = {"democrats": ("#2166ac", "-"), "Liberal": ("#2166ac", "--"), "Republican": ("#b2182b", "-"),
+                    "Conservative": ("#b2182b", "--"), "running": ("#6b6b6b", "-"), "languagelearning": ("#6b6b6b", "--")}
 EDA_STYLE = {"figure.dpi": 110}
 PEAK_COLOR = "#f2e5c6"
 GROUP_LABELS = {"democrats": "r/democrats", "Liberal": "r/Liberal", "Republican": "r/Republican", "Conservative": "r/Conservative",
@@ -67,7 +65,7 @@ GROUP_LABELS = {"democrats": "r/democrats", "Liberal": "r/Liberal", "Republican"
 GROUP_COLORS = {"democrats": "#2166ac", "Liberal": "#2166ac", "Republican": "#b2182b", "Conservative": "#b2182b",
                 "dem": "#2166ac", "rep": "#b2182b", "all": "#333333"}
 GROUP_LINESTYLES = {"democrats": "-", "Liberal": "--", "Republican": "-", "Conservative": "--", "dem": "-", "rep": "-", "all": "-"}
-APA_STYLE = {
+PLOT_STYLE = {
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Calibri", "Helvetica", "DejaVu Sans"],
     "font.size": 10,
