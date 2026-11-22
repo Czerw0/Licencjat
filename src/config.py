@@ -95,7 +95,7 @@ ELECTION_DAYS = {2012: "2012-11-06", 2016: "2016-11-08", 2020: "2020-11-03", 202
 
 BOT_ACCOUNTS = ['automoderator', 'autotldr', 'autowikibot', 
                 'converter-bot', 'dadbot_3000', 'election_info_bot', 
-                'haikusbot', 'helperbot_', 'languagelearning-modteam', 'nogoogleampbot', 
+                'haikusbot', 'helperbot_', 'koolkeith987', 'languagelearning-modteam', 'nogoogleampbot', 
                 'remindmebot', 'robotsfromthefuture', 'sneakpeekbot', 'userleansbot', 
                 'wikisummarizerbot', 'youtubefactsbot']
 HIGH_VOLUME_MIN_COMMENTS = None
@@ -132,5 +132,8 @@ WPA_MIN_PER_GROUP = 50
 H4B_PHASES = ["szczytowa", "przejsciowa"]
 H4B_PER_CELL = None
 H4B_REPEATS = 100
+H4B_META_WORDS = ["reddit", "sub", "subs", "subreddit", "mod", "mods", "moderator", "moderators", "ban", "banned", "flair",
+                  "upvote", "downvote", "removed", "post", "thread"]
+H4B_IDEOLOGY_WORDS = ["liberal", "liberalism", "progressive", "progressives", "democratic", "conservative", "conservatism"]
 
 

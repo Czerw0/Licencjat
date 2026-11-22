@@ -24,11 +24,11 @@ Pipeline prowadzi od surowych komentarzy z archiwum Arctic Shift do wyników czt
 | `eda/` | eksploracja danych na kolejnych etapach: skan surowych plików (`01`), EDA surowych danych (`02`), po czyszczeniu (`03`), próby tygodniowej (`04`) i emocji (`05`) |
 | `cleaning/` | czyszczenie wszystkich 30 plików (`01_cleaning_all`) |
 | `features/` | próba tygodniowa (`01_sample`), klasyfikacja emocji i sentymentu (`02_emotions`), agregacja tygodniowa i fazowa (`03_weekly_emotions`) |
-| `extra/` | analizy pomocnicze: boty (`01`), słowa obozów (`02`), walidacja modelu emocji (`03`), walidacja modelu NLI (`04`), walidacja modelu H4b (`05`), tematy (`06`) |
-| `h1/` `h2/` `h3/` `h4a/` `h4b/` | po jednym folderze na hipotezę: `*_analysis` (tabele i wykresy robocze) oraz `*_statistics` (analiza statystyczna, na razie szkielety). W `h4a/` dodatkowo `h4a_mentions` i `h4a_stance` |
+| `extra/` | analizy pomocnicze: boty (`01`), słowa obozów (`02`), walidacja modelu emocji (`03`), walidacja modelu NLI bez dostrojenia (`04`, wersja `_colab`), dostrajanie modelu NLI (`05_finetune_stance_colab`) |
+| `h1/` `h2/` `h3/` `h4a/` `h4b/` | po jednym folderze na hipotezę: `*_analysis` (tabele i wykresy robocze) oraz `*_statistics` (analiza statystyczna, na razie szkielety). W `h4a/` dodatkowo `h4a_mentions` i `h4a_stance_colab`, w `h4b/` dodatkowo `h4b_topics` i `h4b_topics_colab` (tematy, BERTopic) |
 | `charts/` | notebooki generujące rysunki do pracy wyniki trafiają do `charts/figures/` |
-| `labels/` | ręczne etykiety (tylko `id`, tekst/termin i etykieta) obecnie `stance_to_label.csv` |
-| `validation_csv/` | arkusze `.xlsx` do ręcznego etykietowania: `emotion_to_label.xlsx` (emocje), `stance_to_label.xlsx` (nastawienie wobec obozu) |
+| `labels/` | ręczne etykiety (tylko `id`, termin i etykieta): `stance_train.csv`, `stance_test.csv`, a po etykietowaniu emocji `emotion_labels.csv` |
+| `validation/` | zbiory komentarzy do ręcznego etykietowania (`id`, tekst) i pliki `_strata`: `emotion_to_label.csv` (emocje), `stance_train_to_label.csv` i `stance_test_to_label.csv` (nastawienie wobec obozu) |
 
 ### Foldery, które istnieją tylko lokalnie (poza gitem)
 
@@ -78,20 +78,19 @@ Kroki w tej samej grupie, które nie zależą od siebie, można uruchamiać w do
 | 3.3 | `features/02_emotions` | C (GPU) | emocje (7 prawdopodobieństw) i sentyment (3 klasy) | `processed/emotions/`, `processed/sentiment/` | 3.1 |
 | 3.4 | `features/03_weekly_emotions` | L | agregacja tygodniowa i fazowa | `weekly_emotions.csv`, `phase_emotions*.csv` | 3.3 |
 | 3.5 | `eda/05_emotions_eda` | L | emocje i usunięte komentarze w czasie i fazach | `processed/eda/` | 3.4 |
-| 4.1 | `extra/03_validation_emotions` (sekcja 2) | L | eksport 400 komentarzy do ręcznego etykietowania | `processed/validation/` | 3.3 |
-| 4.2 | ręcznie (`validation_csv/emotion_to_label.xlsx`) | – | etykietowanie, zapis `labels/emotion_labels.csv` | `labels/` | 4.1 |
+| 4.1 | `extra/03_validation_emotions` (sekcja 2) | L | eksport 400 komentarzy do ręcznego etykietowania | `validation/` | 3.3 |
+| 4.2 | ręcznie (`validation/emotion_to_label.csv`) | – | etykietowanie, zapis `labels/emotion_labels.csv` | `labels/` | 4.1 |
 | 4.3 | `extra/03_validation_emotions` (sekcje 4–5) | L | F1, macierz pomyłek, korelacja z sentymentem | `processed/results/validation_*.csv` | 3.4, 4.2 |
 | 5.1 | `h1/h1_analysis` | L | tabele H1 | `processed/results/h1_*.csv` | 3.4 |
 | 5.2 | `h2/h2_analysis` | L | tabele H2 | `processed/results/h2_*.csv` | 3.4 |
 | 5.3 | `h3/h3_analysis` | L | tabele H3 | `processed/results/h3_*.csv` | 3.4 |
 | 6.1 | `extra/02_camp_terms` | L | liczba komentarzy z każdym terminem obozu | `processed/results/camp_terms_*.csv` | 3.1 |
 | 6.2 | `h4a/h4a_mentions` | L | komentarze wspominające dokładnie jeden obóz | `processed/h4a/mentions.parquet` | 3.1, 6.1 |
-| 6.3 | `extra/04_validation_stance` lub `_colab` | C (GPU) | kappa i F1 modelu NLI na etykietach ręcznych | `processed/results/validation_stance.csv` | `labels/stance_*.csv` |
-| 6.4 | `h4a/h4a_stance` lub `h4a_stance_colab` | C (GPU) | `p_entail`, `critical` dla wzmianek | `processed/h4a/stance_*.parquet` | 6.2 (po 6.3) |
+| 6.3 | `extra/05_finetune_stance_colab` | C (GPU) | dostrajanie modelu NLI: walidacja krzyżowa, trening końcowy, ocena na zbiorze testowym | `processed/h4a/nli_finetuned/`, `processed/results/validation_stance_*.csv` | `labels/stance_train.csv`, `labels/stance_test.csv` |
+| 6.4 | `h4a/h4a_stance_colab` | C (GPU) | `p_entail`, `critical` dla wzmianek (dostrojonym modelem) | `processed/h4a/stance_*.parquet` | 6.2, 6.3 |
 | 6.5 | `h4a/h4a_analysis` | L | WPA, porównanie 2020 + 2024 z 2012 + 2016 | `processed/results/h4a_*.csv` | 6.4 |
 | 7.1 | `h4b/h4b_analysis` | L (długi, `n_jobs=-1`) | TF-IDF + regresja logistyczna, powtórzenia dla 4 cykli | `processed/results/h4b_*.csv` | 3.1 |
-| 7.2 | `extra/05_validation_h4b_model` | L | porównanie modeli, krzywa uczenia, poziom przypadku | `processed/results/h4b_check_*.csv` | 3.1 |
-| 8 | `extra/06_topics` lub `_colab` (opcjonalnie) | L lub C | tematy (BERTopic, eksploracyjnie) | `processed/results/topics_*.csv` | 3.1 |
+| 8 | `h4b/h4b_topics` lub `_colab` (opcjonalnie) | L lub C | tematy (BERTopic, eksploracyjnie) | `processed/results/topics_*.csv` | 3.1 |
 | 9.1 | `charts/01_cycle_design` | L | schemat cyklu i fazy | `charts/figures/` | – |
 | 9.2 | `charts/02_eda_figures` | L | rysunki EDA | `charts/figures/` | 1.2, 2.1 |
 | 9.3 | `charts/03_emotions_figures` | L | rysunki emocji | `charts/figures/` | 3.4, 5.3 |

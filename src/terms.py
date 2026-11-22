@@ -30,7 +30,7 @@ def find_mentions(texts, camp_terms):
     return pd.DataFrame(rows, columns=["index", "mentioned_camp", "term", "term_type"]).set_index("index")
 
 
-def mask_terms(texts, camp_terms, token="[MASK]"):
+def mask_terms(texts, camp_terms, token="xxcampxx"):
     """Zamienia wszystkie terminy obozów na token"""
     all_terms = [term for types in camp_terms.values() for terms in types.values() for term in terms]
     alternatives = "|".join(re.escape(term) for term in sorted(all_terms, key=len, reverse=True))
