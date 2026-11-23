@@ -81,6 +81,8 @@ Kroki w tej samej grupie, które nie zależą od siebie, można uruchamiać w do
 | 4.1 | `extra/03_validation_emotions` (sekcja 2) | L | eksport 400 komentarzy do ręcznego etykietowania | `validation/` | 3.3 |
 | 4.2 | ręcznie (`validation/emotion_to_label.csv`) | – | etykietowanie, zapis `labels/emotion_labels.csv` | `labels/` | 4.1 |
 | 4.3 | `extra/03_validation_emotions` (sekcje 4–5) | L | F1, macierz pomyłek, korelacja z sentymentem | `processed/results/validation/validation_*.csv` | 3.4, 4.2 |
+| 4.4 | `extra/03_validation_emotions` (sekcja 2a) | L | eksport 200 nowych komentarzy – zbiór testowy do dostrajania | `validation/emotion_test_to_label*.csv` | 3.1 |
+| 4.5 | `extra/06_finetune_emotions_colab` | C (GPU) | dostrajanie modelu emocji: punkt odniesienia, walidacja krzyżowa i krzywa uczenia na 400, trening końcowy, ocena na 200 testowych | `processed/emotion_finetuned/`, `processed/results/validation/validation_emotions_ft_*.csv` | 4.2, 4.4 |
 | 5.1 | `h1/h1_analysis` | L | tabele H1 | `processed/results/h1/h1_*.csv` | 3.4 |
 | 5.2 | `h2/h2_analysis` | L | tabele H2 | `processed/results/h2/h2_*.csv` | 3.4 |
 | 5.3 | `h3/h3_analysis` | L | tabele H3 | `processed/results/h3/h3_*.csv` | 3.4 |
