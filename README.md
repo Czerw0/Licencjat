@@ -80,15 +80,15 @@ Kroki w tej samej grupie, które nie zależą od siebie, można uruchamiać w do
 | 3.5 | `eda/05_emotions_eda` | L | emocje i usunięte komentarze w czasie i fazach | `processed/eda/` | 3.4 |
 | 4.1 | `extra/03_validation_emotions` (sekcja 2) | L | eksport 400 komentarzy do ręcznego etykietowania | `validation/` | 3.3 |
 | 4.2 | ręcznie (`validation/emotion_to_label.csv`) | – | etykietowanie, zapis `labels/emotion_labels.csv` | `labels/` | 4.1 |
-| 4.3 | `extra/03_validation_emotions` (sekcje 4–5) | L | F1, macierz pomyłek, korelacja z sentymentem | `processed/results/validation/validation_*.csv` | 3.4, 4.2 |
+| 4.3 | `extra/03_validation_emotions` (sekcje 4–5) | L | F1, macierz pomyłek, walidacja bez `neutral` (4a), korelacja z sentymentem | `processed/results/validation/{emotions,emotions_no_neutral,sentiment}/` | 3.4, 4.2 |
 | 4.4 | `extra/03_validation_emotions` (sekcja 2a) | L | eksport 200 nowych komentarzy – zbiór testowy do dostrajania | `validation/emotion_test_to_label*.csv` | 3.1 |
-| 4.5 | `extra/06_finetune_emotions_colab` | C (GPU) | dostrajanie modelu emocji: punkt odniesienia, walidacja krzyżowa i krzywa uczenia na 400, trening końcowy, ocena na 200 testowych | `processed/emotion_finetuned/`, `processed/results/validation/validation_emotions_ft_*.csv` | 4.2, 4.4 |
+| 4.5 | `extra/06_finetune_emotions_colab` | C (GPU) | dostrajanie modelu emocji: punkt odniesienia, walidacja krzyżowa i krzywa uczenia na 400, trening końcowy, ocena na 200 testowych | `processed/emotion_finetuned/`, `processed/results/validation/emotions_finetune/` | 4.2, 4.4 |
 | 5.1 | `h1/h1_analysis` | L | tabele H1 | `processed/results/h1/h1_*.csv` | 3.4 |
 | 5.2 | `h2/h2_analysis` | L | tabele H2 | `processed/results/h2/h2_*.csv` | 3.4 |
 | 5.3 | `h3/h3_analysis` | L | tabele H3 | `processed/results/h3/h3_*.csv` | 3.4 |
 | 6.1 | `extra/02_camp_terms` | L | liczba komentarzy z każdym terminem obozu | `processed/results/terms/camp_terms_*.csv` | 3.1 |
 | 6.2 | `h4a/h4a_mentions` | L | komentarze wspominające dokładnie jeden obóz | `processed/h4a/mentions.parquet` | 3.1, 6.1 |
-| 6.3 | `extra/05_finetune_stance_colab` | C (GPU) | dostrajanie modelu NLI: walidacja krzyżowa, trening końcowy, ocena na zbiorze testowym | `processed/h4a/nli_finetuned/`, `processed/results/validation/validation_stance_*.csv` | `labels/stance_train.csv`, `labels/stance_test.csv` |
+| 6.3 | `extra/05_finetune_stance_colab` | C (GPU) | dostrajanie modelu NLI: walidacja krzyżowa, trening końcowy, ocena na zbiorze testowym | `processed/h4a/nli_finetuned/`, `processed/results/validation/stance/` | `labels/stance_train.csv`, `labels/stance_test.csv` |
 | 6.4 | `h4a/h4a_stance_colab` | C (GPU) | `p_entail`, `critical` dla wzmianek (dostrojonym modelem) | `processed/h4a/stance_*.parquet` | 6.2, 6.3 |
 | 6.5 | `h4a/h4a_analysis` | L | WPA, porównanie 2020 + 2024 z 2012 + 2016 | `processed/results/h4a/h4a_*.csv` | 6.4 |
 | 7.1 | `h4b/h4b_analysis` | L (długi, `n_jobs=-1`) | TF-IDF + regresja logistyczna, powtórzenia dla 4 cykli | `processed/results/h4b/h4b_*.csv` | 3.1 |
