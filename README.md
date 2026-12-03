@@ -21,21 +21,21 @@ Pipeline prowadzi od surowych komentarzy z archiwum Arctic Shift do wyników czt
 |---|---|
 | `src/` | kod wspólny dla notebooków: `config.py` (subreddity, okna czasowe, fazy, modele, style wykresów), `cleaning.py` (czyszczenie jednego pliku), `weeks.py` (przypisanie do tygodnia), `terms.py` (słowniki obozów), `nli.py` (prawdopodobieństwa modelu NLI) |
 | `scripts/` | `download_subreddit.py` – pobieranie komentarzy z API Arctic Shift do `data/` |
-| `eda/` | eksploracja danych na kolejnych etapach: skan surowych plików (`01`), EDA surowych danych (`02`), po czyszczeniu (`03`), próby tygodniowej (`04`) i emocji (`05`) |
+| `eda/` | eksploracja danych na kolejnych etapach: skan surowych plików (`01`), EDA surowych danych (`02`), po czyszczeniu (`03`), próby tygodniowej (`04`), emocji (`05`) oraz zestawienie wszystkich hipotez i tematów przed analizą statystyczną (`06`) |
 | `cleaning/` | czyszczenie wszystkich 30 plików (`01_cleaning_all`) |
 | `features/` | próba tygodniowa (`01_sample`), klasyfikacja emocji i sentymentu (`02_emotions`), agregacja tygodniowa i fazowa (`03_weekly_emotions`) |
-| `extra/` | analizy pomocnicze: boty (`01`), słowa obozów (`02`), walidacja modelu emocji (`03`), walidacja modelu NLI bez dostrojenia (`04`, wersja `_colab`), dostrajanie modelu NLI (`05_finetune_stance_colab`) |
+| `extra/` | analizy pomocnicze: boty (`01`), słowa obozów (`02`), walidacja modelu emocji (`03`), walidacja modelu NLI bez dostrojenia (`04`, wersja `_colab`), dostrajanie modelu NLI (`05_finetune_stance_colab`), dostrajanie modelu emocji (`06_finetune_emotions_colab`, sprawdzone i nieużywane – patrz krok 4.5), reguła „niepewnej neutralności” i błąd modelu emocji w fazach (`07_uncertain_neutral`), średnie sondażowe, poparcie partii i ocena prezydenta (`08_polls`, dane kontekstowe) |
 | `h1/` `h2/` `h3/` `h4a/` `h4b/` | po jednym folderze na hipotezę: `*_analysis` (tabele i wykresy robocze) oraz `*_statistics` (analiza statystyczna, na razie szkielety). W `h4a/` dodatkowo `h4a_mentions` i `h4a_stance_colab`, w `h4b/` dodatkowo `h4b_topics` i `h4b_topics_colab` (tematy, BERTopic) |
 | `charts/` | notebooki generujące rysunki do pracy wyniki trafiają do `charts/figures/` |
-| `labels/` | ręczne etykiety (tylko `id`, termin i etykieta): `stance_train.csv`, `stance_test.csv`, a po etykietowaniu emocji `emotion_labels.csv` |
-| `validation/` | zbiory komentarzy do ręcznego etykietowania (`id`, tekst) i pliki `_strata`: `emotion_to_label.csv` (emocje), `stance_train_to_label.csv` i `stance_test_to_label.csv` (nastawienie wobec obozu) |
+| `labels/` | ręczne etykiety (tylko `id`, termin i etykieta): `stance_train.csv`, `stance_test.csv` (nastawienie), `emotion_labels.csv` (400) i `emotion_test.csv` (200, zbiór testowy) (emocje) |
+| `validation/` | zbiory komentarzy do ręcznego etykietowania (`id`, tekst) i pliki `_strata`: `emotion_to_label.csv` i `emotion_test_to_label.csv` (emocje), `stance_train_to_label.csv` i `stance_test_to_label.csv` (nastawienie wobec obozu) |
 
 ### Foldery, które istnieją tylko lokalnie (poza gitem)
 
 | Folder | Dlaczego go nie ma w repozytorium |
 |---|---|
 | `data/` | surowe pliki `.jsonl` z Arctic Shift. GitHub ma limit 100 MB na plik, a pliki są dużo większe. Folder tworzy `scripts/download_subreddit.py` przed pobraniem go nie ma |
-| `processed/` | wyniki pośrednie (parquety, tabele, wyniki modeli) – duże i w całości odtwarzalne notebookami, więc ignorowane przez `.gitignore`. `RESULTS_DIR` (`processed/results/`) to miejsce na wszystkie tabele wynikowe, w podfolderach: `h1/`, `h2/`, `h3/`, `h4a/`, `h4b/`, `topics/`, `terms/` (słowa obozów), `validation/` (walidacja modeli) |
+| `processed/` | wyniki pośrednie (parquety, tabele, wyniki modeli) – duże i w całości odtwarzalne notebookami, więc ignorowane przez `.gitignore`. `RESULTS_DIR` (`processed/results/`) to miejsce na wszystkie tabele wynikowe, w podfolderach: `h1/`, `h2/`, `h3/`, `h4a/`, `h4b/`, `topics/`, `terms/` (słowa obozów), `validation/` (walidacja modeli). `processed/polls/` – średnie sondażowe, poparcie partii i ocena prezydenta w tygodniach (`extra/08_polls`) |
 | `git_exclude/` | prywatne notatki robocze i archiwum starego kodu |
 
 ## Uruchamianie lokalnie
@@ -82,7 +82,8 @@ Kroki w tej samej grupie, które nie zależą od siebie, można uruchamiać w do
 | 4.2 | ręcznie (`validation/emotion_to_label.csv`) | – | etykietowanie, zapis `labels/emotion_labels.csv` | `labels/` | 4.1 |
 | 4.3 | `extra/03_validation_emotions` (sekcje 4–5) | L | F1, macierz pomyłek, walidacja bez `neutral` (4a), korelacja z sentymentem | `processed/results/validation/{emotions,emotions_no_neutral,sentiment}/` | 3.4, 4.2 |
 | 4.4 | `extra/03_validation_emotions` (sekcja 2a) | L | eksport 200 nowych komentarzy – zbiór testowy do dostrajania | `validation/emotion_test_to_label*.csv` | 3.1 |
-| 4.5 | `extra/06_finetune_emotions_colab` | C (GPU) | dostrajanie modelu emocji: punkt odniesienia, walidacja krzyżowa i krzywa uczenia na 400, trening końcowy, ocena na 200 testowych | `processed/emotion_finetuned/`, `processed/results/validation/emotions_finetune/` | 4.2, 4.4 |
+| 4.5 | `extra/06_finetune_emotions_colab` | C (GPU) | dostrajanie modelu emocji: punkt odniesienia, walidacja krzyżowa i krzywa uczenia na 400, trening końcowy, ocena na 200 testowych. Dostrojony model nie poprawił zgodności (κ 0,225 vs 0,223 bez dostrajania), więc nie jest używany – H1–H3 liczone modelem bez dostrajania | `processed/results/validation/emotions_finetune/` | 4.2, 4.4 |
+| 4.6 | `extra/07_uncertain_neutral` | L | reguła „niepewnej neutralności” (nie stosowana) i błąd modelu emocji w fazach na 600 etykietach | `processed/results/validation/emotions_uncertain_neutral/` | 3.3, 4.2, 4.5 |
 | 5.1 | `h1/h1_analysis` | L | tabele H1 | `processed/results/h1/h1_*.csv` | 3.4 |
 | 5.2 | `h2/h2_analysis` | L | tabele H2 | `processed/results/h2/h2_*.csv` | 3.4 |
 | 5.3 | `h3/h3_analysis` | L | tabele H3 | `processed/results/h3/h3_*.csv` | 3.4 |
@@ -97,4 +98,22 @@ Kroki w tej samej grupie, które nie zależą od siebie, można uruchamiać w do
 | 9.2 | `charts/02_eda_figures` | L | rysunki EDA | `charts/figures/` | 1.2, 2.1 |
 | 9.3 | `charts/03_emotions_figures` | L | rysunki emocji | `charts/figures/` | 3.4, 5.3 |
 | 9.4 | `charts/04_polarization_figures` | L | rysunki polaryzacji | `charts/figures/` | 6.5, 7.1 |
+| 9.5 | `extra/08_polls` | L (wymaga internetu) | średnie sondażowe i poparcie partii (538) oraz ocena prezydenta (Gallup) w tygodniach | `processed/polls/` | – |
+| 9.6 | `charts/05_polls_figures` | L | emocje obozów na tle średniej sondażowej, poparcia partii i oceny prezydenta | `charts/figures/` | 3.4, 9.5 |
+| 9.7 | `eda/06_hypotheses_summary` | L | zestawienie H1–H4b, walidacji i tematów przed analizą statystyczną | – | 4.3, 5.1–5.3, 6.5, 7.1, 8 |
 | 10 | `h1/h1_statistics` … `h4b/h4b_statistics` | L | analiza statystyczna – szkielety, uruchamiać po wyborze testów | – | odpowiednia analiza |
+
+## Dane zewnętrzne (kontekst)
+
+`extra/08_polls` pobiera dane przy każdym uruchomieniu; adresy są w `src/config.py`.
+
+| Dane | Źródło | Zakres |
+|---|---|---|
+| średnie sondażowe wyścigu prezydenckiego (krajowe, dzienne) | FiveThirtyEight (ABC News), repozytorium `fivethirtyeight/data`, folder `polls/`, licencja CC BY 4.0 | 2012 i 2016: od marca roku wyborów do dnia wyborów |
+| j.w. | plik `presidential_general_averages.csv` FiveThirtyEight – kopia w Internet Archive z 6.03.2025 (serwis zamknięto w marcu 2025) | 2020 i 2024: od końca lutego / marca roku wyborów do dnia wyborów |
+| poparcie partii w wyborach do Kongresu (generic ballot, krajowe, dzienne) | plik `generic_ballot_averages.csv` FiveThirtyEight – kopia w Internet Archive z 6.03.2025 | 2020: 1.04.2019 – 2.11.2020, 2024: 1.04.2023 – 5.11.2024; dla 2012 i 2016 brak danych 538 |
+| aprobata urzędującego prezydenta | Gallup, zestawienie The American Presidency Project (UC Santa Barbara), strony „Public Approval” prezydentów | całe okna cykli |
+
+Średnie 538 są krajowe, więc dotyczą głosów oddanych w całym kraju (popular vote), a nie Kolegium Elektorów, które rozstrzyga wybory.
+W 2024 r. linia demokratów to do 21.07 Joe Biden, a od 24.07 Kamala Harris (`POLL_CANDIDATES`). Kandydaci spoza dwóch partii (Gary Johnson, Robert F. Kennedy Jr.)
+są pominięci, więc poparcie obu kandydatów nie sumuje się do 100%.

@@ -140,4 +140,18 @@ H4B_META_WORDS = ["reddit", "sub", "subs", "subreddit", "mod", "mods", "moderato
                   "upvote", "downvote", "removed", "post", "thread"]
 H4B_IDEOLOGY_WORDS = ["liberal", "liberalism", "progressive", "progressives", "democratic", "conservative", "conservatism"]
 
-
+POLL_AVERAGES_URLS = {
+    "2012-2016": "https://raw.githubusercontent.com/fivethirtyeight/data/4c1ff5e3aef1816ae04af63218015066e186c147/polls/pres_pollaverages_1968-2016.csv",
+    "2020-2024": "https://web.archive.org/web/20250306062813id_/https://projects.fivethirtyeight.com/polls/data/presidential_general_averages.csv",
+}
+GENERIC_BALLOT_URL = "https://web.archive.org/web/20250306125406id_/https://projects.fivethirtyeight.com/polls/data/generic_ballot_averages.csv"
+POLL_CANDIDATES = {"Barack Obama": "dem", "Mitt Romney": "rep", "Hillary Rodham Clinton": "dem", "Donald Trump": "rep",
+                   "Joseph R. Biden Jr.": "dem", "Biden": "dem", "Harris": "dem", "Trump": "rep",
+                   "Democrats": "dem", "Republicans": "rep"}
+APPROVAL_URLS = {
+    "obama": "https://www.presidency.ucsb.edu/statistics/data/barack-obama-public-approval",
+    "trump_1": "https://www.presidency.ucsb.edu/statistics/data/donald-j-trump-public-approval",
+    "biden": "https://www.presidency.ucsb.edu/statistics/data/joseph-r-biden-public-approval",
+    "trump_2": "https://www.presidency.ucsb.edu/statistics/data/donald-j-trump-2nd-term-public-approval",
+}
+PRESIDENT_CAMPS = {"obama": "dem", "trump_1": "rep", "biden": "dem", "trump_2": "rep"}
