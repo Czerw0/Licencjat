@@ -136,6 +136,7 @@ WPA_MIN_PER_GROUP = 50
 H4B_PHASES = ["szczytowa", "przejsciowa"]
 H4B_PER_CELL = None
 H4B_REPEATS = 100
+H4B_MAX_PER_AUTHOR = 20  # analiza wrażliwości H4b: najwyżej tyle komentarzy jednego autora w cyklu (najmniejsza okrągła wartość, przy której mieści się 1448 na komórkę)
 H4B_META_WORDS = ["reddit", "sub", "subs", "subreddit", "mod", "mods", "moderator", "moderators", "ban", "banned", "flair",
                   "upvote", "downvote", "removed", "post", "thread"]
 H4B_IDEOLOGY_WORDS = ["liberal", "liberalism", "progressive", "progressives", "democratic", "conservative", "conservatism"]
